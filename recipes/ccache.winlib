@@ -319,7 +319,7 @@ wl-showstatus --package-version
 export DEPENDENCIES=zlib,zstd,fmt,hiredis,xxhash,blake3,tl-expected
 export OPTIONALDEPENDENCIES=
 #export OPTIONALDEPENDENCIES=minitrace
-export BUILDDEPENDENCIES=cmake,ninja
+export BUILDDEPENDENCIES=
 export OPTIONALBUILDDEPENDENCIES=
 #export LICENSEFILE=LICENSE.adoc
 export LICENSEFILE=GPL-3.0.txt

@@ -92,7 +92,7 @@ export VERSIONDATE=20260609
 wl-showstatus --package-version
 export DEPENDENCIES=pthreads,zlib
 export OPTIONALDEPENDENCIES=
-export BUILDDEPENDENCIES=cmake,ninja
+export BUILDDEPENDENCIES=
 export OPTIONALBUILDDEPENDENCIES=doxygen
 export LICENSEFILE=COPYING
 export LICENSETYPE=Boost

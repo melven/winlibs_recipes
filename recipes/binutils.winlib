@@ -5060,8 +5060,9 @@ export VERSION=2.46.1
 export VERSIONDATE=20260609
 wl-showstatus --package-version
 export DEPENDENCIES=mpc,mpfr,gmp,cloog,isl,mman-win32
-export OPTIONALDEPENDENCIES=msgpack-c
-export BUILDDEPENDENCIES=texinfo,podlators
+export OPTIONALDEPENDENCIES=
+#export BUILDDEPENDENCIES=texinfo,podlators
+export BUILDDEPENDENCIES=podlators
 export OPTIONALBUILDDEPENDENCIES=
 export LICENSEFILE=COPYING
 export LICENSETYPE="GPL/LGPL"

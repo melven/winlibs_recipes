@@ -622,7 +622,7 @@ export VERSIONDATE=20260424
 wl-showstatus --package-version
 export DEPENDENCIES=zlib,libbz2,xz,zstd,icu,libiconv,expat,pcre
 export OPTIONALDEPENDENCIES=libbacktrace
-export BUILDDEPENDENCIES=cmake,ninja,jwasm
+export BUILDDEPENDENCIES=jwasm
 export OPTIONALBUILDDEPENDENCIES=
 export LICENSEFILE=LICENSE_1_0.txt
 export LICENSETYPE=BSL

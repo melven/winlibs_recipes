@@ -63,7 +63,7 @@ fi
 wl-showstatus configure &&
  $PERLDIR/bin/perl Makefile.PL PREFIX=$INSTALLPREFIX &&
  wl-showstatus build-install &&
- mingw32-make install RANLIB=${RANLIB:-ranlib} NOOP=true FIXIN=echo SHELL=sh PERL=$PERLDIR/bin/perl.exe FULLPERL=$PERLDIR/bin/perl.exe PERL_LIB=$PERLDIR/lib PERL_ARCHLIB=$PERLDIR/lib PERL_INC=$PERLDIR/lib/CORE &&
+ make install RANLIB=${RANLIB:-ranlib} NOOP=true FIXIN=echo SHELL=sh PERL=$PERLDIR/bin/perl.exe FULLPERL=$PERLDIR/bin/perl.exe PERL_LIB=$PERLDIR/lib PERL_ARCHLIB=$PERLDIR/lib PERL_INC=$PERLDIR/lib/CORE &&
  #wl-makepackage -c -d && wl-install -d $BASENAME-$VERSION && cd .. && wl-showstatus cleanup && rm -rf $BASENAME-$VERSION
  #wl-makepackage -c -d && wl-install -d $BASENAME-$VERSION && cd .. && wl-showstatus cleanup && rm -rf podlators-release-$VERSION
  wl-makepackage -c -d && wl-install -d $BASENAME-$VERSION && cd .. && wl-showstatus cleanup && rm -rf podlators-release-v$VERSION

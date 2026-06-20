@@ -129,7 +129,7 @@ export VERSION=78.3
 export VERSIONDATE=20260318
 wl-showstatus --package-version
 export DEPENDENCIES=gettext
-export OPTIONALDEPENDENCIES=icu-le-hb
+export OPTIONALDEPENDENCIES=
 export BUILDDEPENDENCIES=pexports
 export OPTIONALBUILDDEPENDENCIES=
 #export LICENSEFILE=unicode-license.txt

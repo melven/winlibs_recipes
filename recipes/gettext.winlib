@@ -169,7 +169,7 @@ export VERSIONDATE=20260129
 wl-showstatus --package-version
 export DEPENDENCIES=libiconv,expat,libxml2
 #export OPTIONALDEPENDENCIES=glib2,libcroco,libunistring,pdcurses,zlib,xz
-export OPTIONALDEPENDENCIES=glib2,libcroco,libunistring,ncurses,zlib,xz
+export OPTIONALDEPENDENCIES=libunistring,ncurses,zlib,xz
 #export BUILDDEPENDENCIES=pkg-config
 #export OPTIONALBUILDDEPENDENCIES=
 export BUILDDEPENDENCIES=
@@ -514,7 +514,7 @@ EOF
 # fix unsupported .lnkscript when using clang
 if ${CC:-gcc} --version|grep -q "^clang"; then
  wl-showstatus preconfigure &&
- autoreconf -f -i -I $PWD/m4 -I $MINGWPREFIX/share/aclocal
+ autoreconf -f -i -I $PWD/m4 -I $(cygpath -m $MINGWPREFIX/share/aclocal)
 fi &&
 # allow building shared libraries when using clang
 if ${CC:-gcc} --version|grep -q "^clang" && ! ${CC:-gcc} --help|grep auto-import; then
@@ -547,7 +547,7 @@ wl-showstatus configure &&
  #./configure --prefix=$INSTALLPREFIX --build=$BUILDPLATFORM --host=$RUNPLATFORM --enable-static --enable-shared --enable-relocatable --enable-threads=win32 --without-libxml2-prefix --with-libexpat-prefix=$MINGWPREFIX --without-libpth-prefix --enable-curses --with-libncurses-prefix=$MINGWPREFIX --without-libcroco-0.6-prefix --without-libunistring-prefix --without-git --disable-openmp LDFLAGS="-lshell32 $(if ${CC:-gcc} --version|grep -q clang; then echo "-L$PWD/winfix -Wl,-ldummy_chkstk"; fi)" &&
  #./configure --prefix=$INSTALLPREFIX --build=$BUILDPLATFORM --host=$RUNPLATFORM --enable-static --enable-shared --enable-relocatable --enable-threads=win32 --without-libxml2-prefix --with-libexpat-prefix=$MINGWPREFIX --without-libpth-prefix --enable-curses --with-libncurses-prefix=$MINGWPREFIX --without-libcroco-0.6-prefix --without-libunistring-prefix --without-git --disable-openmp LDFLAGS="-lshell32" LIBS="$(if ${CC:-gcc} --version|grep -q clang && echo $RUNPLATFORM | grep -q "^aarch64"; then echo "-Wl,-lclang_rt.builtins-aarch64"; fi)" &&
  #./configure --prefix=$INSTALLPREFIX --build=$BUILDPLATFORM --host=$RUNPLATFORM --enable-static --enable-shared --enable-relocatable --enable-threads=windows --without-included-libxml --with-libxml2-prefix=$MINGWPREFIX --enable-curses --with-libncurses-prefix=$MINGWPREFIX --without-libxcurses-prefix --with-libunistring-prefix=$MINGWPREFIX --without-git CFLAGS="-Wno-incompatible-function-pointer-types -Wno-int-conversion" LDFLAGS="-lshell32" LIBS="$(if ${CC:-gcc} --version|grep -q clang && echo $RUNPLATFORM | grep -q "^aarch64"; then echo "-Wl,-lclang_rt.builtins-aarch64"; fi)" &&
- ./configure --prefix=$INSTALLPREFIX --build=$BUILDPLATFORM --host=$RUNPLATFORM --enable-static --enable-shared --enable-relocatable --enable-threads=windows --without-included-libxml --with-libxml2-prefix=$MINGWPREFIX --enable-curses --with-libncurses-prefix=$MINGWPREFIX --without-libxcurses-prefix --with-libunistring-prefix=$MINGWPREFIX --without-git CFLAGS="-Wno-incompatible-function-pointer-types -Wno-int-conversion $(if ${CC:-gcc} --help -v 2>/dev/null | grep -q "\-Wimplicit-function-declaration" || ${CC:-gcc} --version|grep -q "^clang"; then echo "-Wno-error=implicit-function-declaration"; fi) $(if ${CC:-gcc} --help -v 2>/dev/null|grep -q "\-Wincompatible-pointer-types" || ${CC:-gcc} --version|grep -q "^clang"; then echo "-Wno-incompatible-pointer-types"; fi)" LDFLAGS="-lshell32" LIBS="$(if ${CC:-gcc} --version|grep -q clang && echo $RUNPLATFORM | grep -q "^aarch64"; then echo "-Wl,-lclang_rt.builtins-aarch64"; fi)" &&
+ ./configure --prefix=$INSTALLPREFIX --build=$BUILDPLATFORM --host=$RUNPLATFORM --enable-static --enable-shared --enable-relocatable --enable-threads=windows --without-included-libxml --with-libxml2-prefix=$(cygpath -m $MINGWPREFIX) --enable-curses --with-libncurses-prefix=$(cygpath -m $MINGWPREFIX) --without-libxcurses-prefix --with-libunistring-prefix=$(cygpath -m $MINGWPREFIX) --without-git CFLAGS="-Wno-incompatible-function-pointer-types -Wno-int-conversion $(if ${CC:-gcc} --help -v 2>/dev/null | grep -q "\-Wimplicit-function-declaration" || ${CC:-gcc} --version|grep -q "^clang"; then echo "-Wno-error=implicit-function-declaration"; fi) $(if ${CC:-gcc} --help -v 2>/dev/null|grep -q "\-Wincompatible-pointer-types" || ${CC:-gcc} --version|grep -q "^clang"; then echo "-Wno-incompatible-pointer-types"; fi)" LDFLAGS="-lshell32" LIBS="$(if ${CC:-gcc} --version|grep -q clang && echo $RUNPLATFORM | grep -q "^aarch64"; then echo "-Wl,-lclang_rt.builtins-aarch64"; fi)" &&
  ## fix building DLLs
  #sed -i.bak -e "s/\(allow_undefined=\)yes/\1no/" $(find -name libtool) &&
  # fix detection of shared libraries

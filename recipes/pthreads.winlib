@@ -51,8 +51,8 @@ export LICENSETYPE=LGPL
 #export DOWNLOADURL="http://gd.tuwien.ac.at/gnu/sourceware/pthreads-win32/ pthreads-w32- -release.tar.gz"
 export DOWNLOADURL="http://ftp.gwdg.de/pub/linux/sources.redhat.com/pthreads-win32/ pthreads-w32- -release.tar.gz"
 export INSTALLPREFIX=`pwd`/inst_$BASENAME-$VERSION
-#export DOWNLOADSOURCEURL=ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-`echo $VERSION|sed -e s/\\\./-/g`-release.tar.gz
-export DOWNLOADSOURCEURL=http://gd.tuwien.ac.at/gnu/sourceware/pthreads-win32/pthreads-w32-`echo $VERSION|sed -e s/\\\./-/g`-release.tar.gz
+export DOWNLOADSOURCEURL=ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-`echo $VERSION|sed -e s/\\\./-/g`-release.tar.gz
+#export DOWNLOADSOURCEURL=http://gd.tuwien.ac.at/gnu/sourceware/pthreads-win32/pthreads-w32-`echo $VERSION|sed -e s/\\\./-/g`-release.tar.gz
 #export DOWNLOADSOURCEURL=http://downloads.sourceforge.net/project/mingw/MinGW/pthreads-w32/pthreads-w32-2.9.0-pre-20110507-2/pthreads-w32-2.9.0-mingw32-pre-20110507-2-src.tar.lzma
 wl-showstatus download
 wl-download -v -d $TARBALLDIR/$BASENAME $DOWNLOADSOURCEURL

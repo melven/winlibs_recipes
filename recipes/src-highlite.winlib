@@ -11,7 +11,7 @@ export VERSION=3.1.9
 export VERSIONDATE=20200508
 wl-showstatus --package-version
 export DEPENDENCIES=boost
-export OPTIONALDEPENDENCIES=ctags
+export OPTIONALDEPENDENCIES=
 export BUILDDEPENDENCIES=help2man,texinfo
 export OPTIONALBUILDDEPENDENCIES=
 #export BUILDDEPENDENCIES=doxygen

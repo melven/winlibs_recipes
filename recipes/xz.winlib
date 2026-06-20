@@ -81,7 +81,7 @@ export VERSION=5.8.2
 export VERSIONDATE=20251218
 wl-showstatus --package-version
 export DEPENDENCIES=libiconv,pthreads,liblzmadec
-export OPTIONALDEPENDENCIES=gettext
+export OPTIONALDEPENDENCIES=
 export BUILDDEPENDENCIES=
 export OPTIONALBUILDDEPENDENCIES=
 export LICENSEFILE=COPYING
