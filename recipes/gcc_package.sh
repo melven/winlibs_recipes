@@ -261,7 +261,7 @@ if [ "0$WITH_GCC_TARGET_AVR" -ne 0 ]; then
 fi &&
 echo [Copying iconv] &&
 cp -i $MINGWPREFIX/bin/iconv.exe $INSTALLPREFIX/$ROOTFOLDER/bin/ &&
-echo [Copying dependancies] &&
+echo [Copying dependencies] &&
 #PATH=$MINGWPREFIX/share/python/bin:$PATH copypedeps -r -n $INSTALLPREFIX/$ROOTFOLDER/bin/*.dll $INSTALLPREFIX/$ROOTFOLDER/bin/ &>/dev/null &&
 #PATH=$MINGWPREFIX/share/python/bin:$PATH copypedeps -r -n $INSTALLPREFIX/$ROOTFOLDER/bin/*.exe $INSTALLPREFIX/$ROOTFOLDER/bin/ &>/dev/null &&
 PATH=$PYDIR:$PATH copypedeps -r -n $INSTALLPREFIX/$ROOTFOLDER/bin/ $INSTALLPREFIX/$ROOTFOLDER/bin/ &>/dev/null &&
@@ -271,11 +271,11 @@ if [ "0$WITH_GCC" -ne 0 ]; then
 fi &&
 #copypedeps -r -n $INSTALLPREFIX/$ROOTFOLDER/$RUNPLATFORM/bin/*.{dll,exe} $INSTALLPREFIX/$ROOTFOLDER/$RUNPLATFORM/bin/ &>/dev/null &&
 PATH=$MINGWPREFIX/share/binutils/bin:$PATH copypedeps -r -n $INSTALLPREFIX/$ROOTFOLDER/$RUNPLATFORM/bin/*.{dll,exe} $INSTALLPREFIX/$ROOTFOLDER/$RUNPLATFORM/bin/ &>/dev/null &&
-if ls -1 $INSTALLPREFIX/$ROOTFOLDER/python*.dll &>/dev/null; then
- echo [Copying Python components] &&
+if [ "0$WITH_GDB" -ne 0 ]; then
+ echo [Copying Python components for GDB] &&
+ cp -rf $PYDIR/Lib $INSTALLPREFIX/$ROOTFOLDER/bin/ &&
+ cp -rf $PYDIR/DLLs $INSTALLPREFIX/$ROOTFOLDER/bin/ &&
  #copypedeps -r -n $MINGWPREFIX/share/python/bin/*.{dll,exe} $INSTALLPREFIX/$ROOTFOLDER/bin/ &&
- cp -rf $PYDIR/Lib/ $INSTALLPREFIX/$ROOTFOLDER/bin/ &&
- cp -rf $PYDIR/DLLs/ $INSTALLPREFIX/$ROOTFOLDER/bin/ &&
  find $INSTALLPREFIX -name __pycache__ -exec echo rm -rf {} \; | sh
 fi &&
 if [ "0$WITH_NINJA" -ne 0 ]; then
